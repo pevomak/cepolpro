@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="sk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary SEO Meta Tags -->
+    <title id="meta-title">HLAS REPUBLIKY | Transparentné Občianske Združenie</title>
+    <meta name="title" content="HLAS REPUBLIKY | Občianske združenie">
+    <meta name="description" id="meta-desc" content="OZ HLAS REPUBLIKY - Transparentná občianska pomoc, sociálna asistencia, ochrana práv občanov a dlhodobé rozvojové projekty na Slovensku.">
+    <meta name="keywords" content="občianske združenie, pomoc ľuďom, transparentný fond, darovanie, sociálna pomoc, dobrovoľníctvo, Bratislava, Hlas Republiky, občianska iniciatíva">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cepol.pro/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cepol.pro/">
+    <meta property="og:title" id="og-title" content="HLAS REPUBLIKY | Občianske združenie">
+    <meta property="og:description" id="og-desc" content="Pomáhame ľuďom v núdzi, chránime práva občanov a budujeme zdravú komunitu na Slovensku. Podporte nás darom.">
+    <meta property="og:image" content="https://placehold.co/1200x630/e11d48/ffffff?text=HLAS+REPUBLIKY">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HLAS REPUBLIKY | Občianske združenie">
+    <meta name="twitter:description" content="Transparentná pomoc a sociálny rozvoj.">
+
+    <!-- JSON-LD Structured Data for Search Engines -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NGO",
+      "name": "HLAS REPUBLIKY",
+      "legalName": "HLAS REPUBLIKY, občianske združenie",
+      "url": "https://cepol.pro/",
+      "logo": "https://placehold.co/500x500/e11d48/ffffff?text=H",
+      "foundingDate": "2022",
+      "taxID": "54954819",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Žilinská 7028/1",
+        "addressLocality": "Bratislava",
+        "postalCode": "811 05",
+        "addressCountry": "SK"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+421904400867",
+        "contactType": "customer service",
+        "email": "info@cepol.pro",
+        "availableLanguage": ["Slovak", "English"]
+      },
+      "sameAs": [
+        "https://facebook.com/hlasrepubliky",
+        "https://instagram.com/hlasrepubliky"
+      ]
+    }
+    </script>
+
+    <!-- UI/UX Assets -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        .intent-transition { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .lang-active { color: #E11D48; border-bottom: 2px solid #E11D48; }
+        [data-intent="GROUP"] .lang-active { color: #1E293B; border-bottom: 2px solid #1E293B; }
+        .pointer-events-none { pointer-events: none; }
+        .btn-scale:active { transform: scale(0.97); }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#E11D48',
+                            secondary: '#1E293B',
+                            accent: '#F59E0B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden transition-colors duration-500" id="body-root">
+
+    <!-- Header / Nav -->
+    <header>
+        <nav class="fixed top-0 w-full z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+                
+                <!-- Logo brand -->
+                <div class="flex items-center gap-3 md:gap-6">
+                    <a href="#" class="flex items-center gap-2 group">
+                        <div id="logo-box" class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-extrabold text-xl shadow-md transition-colors duration-500">H</div>
+                        <span class="font-black text-xl tracking-tighter hidden lg:block">HLAS REPUBLIKY</span>
+                    </a>
+                    
+                    <div class="flex gap-4 text-xs font-black tracking-widest text-slate-400 border-l pl-4 border-slate-200">
+                        <button onclick="setLang('SK')" id="lang-sk" class="transition-all py-1 hover:text-rose-600">SK</button>
+                        <button onclick="setLang('EN')" id="lang-en" class="transition-all py-1 hover:text-rose-600">EN</button>
+                    </div>
+                </div>
+
+                <!-- Navigation Hub links -->
+                <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                    <a href="#services" class="hover:text-rose-600 transition-colors" id="nav-activities">Aktivity</a>
+                    <a href="#donations" class="hover:text-rose-600 transition-colors" id="nav-how-to-help">Podpora</a>
+                    <a href="#appeals" class="hover:text-rose-600 transition-colors" id="nav-appeals">Aktuálne výzvy</a>
+                    <a href="#transparency" class="hover:text-rose-600 transition-colors" id="nav-transparency">Transparentnosť</a>
+                    <a href="#team" class="hover:text-rose-600 transition-colors" id="nav-team">Náš tím</a>
+                </div>
+
+                <!-- Mode Switcher -->
+                <div class="flex bg-slate-100 p-1.5 rounded-full border border-slate-200 shadow-inner" role="group" aria-label="Zmena režimu pomoci">
+                    <button onclick="setMode('ACTION')" id="btn-mode-action" class="px-4 py-2 rounded-full text-xs font-extrabold transition-all duration-300 btn-scale"></button>
+                    <button onclick="setMode('GROUP')" id="btn-mode-group" class="px-4 py-2 rounded-full text-xs font-extrabold transition-all duration-300 btn-scale"></button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="relative mt-20">
+
+        <!-- Hero Section -->
+        <section class="relative pt-20 pb-24 px-4 overflow-hidden bg-gradient-to-b from-white to-slate-50">
+            <div class="absolute inset-0 -z-10 pointer-events-none opacity-10">
+                <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0,50 Q25,0 50,50 T100,50" fill="none" stroke="currentColor" stroke-width="0.75" id="bg-path" />
+                </svg>
+            </div>
+
+            <div class="max-w-6xl mx-auto text-center">
+                <div id="hero-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-black mb-6 tracking-widest uppercase bg-rose-50 border border-rose-100 text-rose-600"></div>
+                <h1 id="hero-h1" class="text-4xl md:text-7xl font-black mb-6 tracking-tight leading-[1.1] intent-transition"></h1>
+                <p id="hero-p" class="text-lg md:text-xl text-slate-600 mb-10 max-w-3xl mx-auto leading-relaxed"></p>
+                
+                <div class="flex flex-col sm:flex-row flex-wrap gap-4 justify-center items-center">
+                    <a href="tel:+421904400867" id="hero-cta-primary" class="w-full sm:w-auto px-8 py-4 text-white font-extrabold rounded-xl shadow-xl hover:shadow-rose-600/20 hover:-translate-y-0.5 transition-all btn-scale text-center flex items-center justify-center gap-2"></a>
+                    <a href="#donations" id="hero-cta-secondary" class="w-full sm:w-auto px-8 py-4 bg-white border-2 border-slate-200 text-slate-800 font-extrabold rounded-xl hover:bg-slate-50 transition-all btn-scale text-center"></a>
+                    <a href="#donations" class="w-full sm:w-auto px-8 py-4 bg-brand-accent text-white font-extrabold rounded-xl shadow-lg hover:-translate-y-0.5 transition-all btn-scale flex items-center justify-center gap-2">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                        <span id="hero-cta-support"></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Donation & Impact Hub -->
+        <section id="donations" class="py-20 bg-slate-900 text-white relative">
+            <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left panel: Impact explanation -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span id="donation-subtitle" class="text-brand-accent font-black tracking-widest text-xs uppercase block"></span>
+                    <h2 id="donation-title" class="text-3xl md:text-5xl font-black tracking-tight leading-tight"></h2>
+                    <p id="donation-desc" class="text-slate-400 text-base md:text-lg leading-relaxed"></p>
+                    
+                    <!-- Direct transparent bank details to foster trust -->
+                    <div class="p-6 bg-slate-800/80 border border-slate-700/50 rounded-2xl space-y-3 shadow-inner">
+                        <h4 class="font-black text-sm text-slate-300 tracking-wider uppercase flex items-center gap-2">
+                            <i data-lucide="university" class="w-4 h-4 text-brand-accent"></i>
+                            <span id="bank-title-label"></span>
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <span class="text-slate-500 block text-xs uppercase font-bold" id="bank-label-iban">IBAN / Transparentný účet</span>
+                                <span class="font-mono text-white text-xs select-all bg-slate-950 px-2 py-1 rounded block mt-1 border border-slate-800">SK56 0200 0000 0019 1919 1919</span>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block text-xs uppercase font-bold">SWIFT / BIC</span>
+                                <span class="font-mono text-white text-xs select-all bg-slate-950 px-2 py-1 rounded block mt-1 border border-slate-800">SUBASKBX</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right panel: Interactive Donation Widget -->
+                <div class="lg:col-span-6 bg-white text-slate-900 p-8 rounded-3xl shadow-2xl border border-slate-100 relative">
+                    <!-- Donation Type Swappable frequency -->
+                    <div class="flex bg-slate-100 p-1.5 rounded-xl mb-6">
+                        <button onclick="setDonationFrequency('monthly')" id="btn-freq-monthly" class="w-1/2 py-2.5 rounded-lg text-sm font-black transition-all duration-200 bg-white shadow-sm text-slate-900">Mesačne</button>
+                        <button onclick="setDonationFrequency('once')" id="btn-freq-once" class="w-1/2 py-2.5 rounded-lg text-sm font-black transition-all duration-200 text-slate-500">Jednorazovo</button>
+                    </div>
+
+                    <!-- Preset amounts -->
+                    <div class="grid grid-cols-4 gap-3 mb-6">
+                        <button onclick="setPresetAmount(10)" class="btn-amount-preset py-3 border-2 border-slate-150 rounded-xl font-bold hover:border-rose-500 transition-all text-sm focus:outline-none" data-val="10">10 €</button>
+                        <button onclick="setPresetAmount(30)" class="btn-amount-preset py-3 border-2 border-slate-150 rounded-xl font-bold hover:border-rose-500 transition-all text-sm focus:outline-none" data-val="30">30 €</button>
+                        <button onclick="setPresetAmount(50)" class="btn-amount-preset py-3 border-2 border-slate-150 rounded-xl font-bold hover:border-rose-500 transition-all text-sm focus:outline-none" data-val="50">50 €</button>
+                        <button onclick="setPresetAmount('custom')" id="btn-custom-trigger" class="btn-amount-preset py-3 border-2 border-slate-150 rounded-xl font-bold hover:border-rose-500 transition-all text-sm text-slate-500">Iná</button>
+                    </div>
+
+                    <!-- Custom input container (hidden initially) -->
+                    <div id="custom-amount-wrapper" class="hidden mb-6">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2" id="label-custom-amount">Zadajte vlastnú sumu (€)</label>
+                        <input type="number" id="input-custom-amount" min="1" placeholder="Napr. 100" class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl font-bold focus:border-rose-500 focus:outline-none transition-colors" oninput="calculateCustom()">
+                    </div>
+
+                    <!-- Choice of payment methods -->
+                    <div class="space-y-3 mb-6">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2" id="label-payment-method"></label>
+                        
+                        <label class="flex items-center gap-3 p-3 border-2 border-slate-100 rounded-xl cursor-pointer hover:bg-slate-50 transition-all">
+                            <input type="radio" name="paymethod" value="card" checked class="accent-rose-600">
+                            <span class="text-sm font-bold flex items-center gap-2"><i data-lucide="credit-card" class="w-4 h-4 text-slate-500"></i> Platobná karta</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 border-2 border-slate-100 rounded-xl cursor-pointer hover:bg-slate-50 transition-all">
+                            <input type="radio" name="paymethod" value="bank" class="accent-rose-600">
+                            <span class="text-sm font-bold flex items-center gap-2"><i data-lucide="smartphone-charging" class="w-4 h-4 text-slate-500"></i> Apple Pay / Google Pay / VIAMO</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 border-2 border-slate-100 rounded-xl cursor-pointer hover:bg-slate-50 transition-all">
+                            <input type="radio" name="paymethod" value="sms" class="accent-rose-600">
+                            <span class="text-sm font-bold flex items-center gap-2"><i data-lucide="message-square" class="w-4 h-4 text-slate-500"></i> SMS darcovstvo (Zaslaním "DMS HLAS" na 877)</span>
+                        </label>
+                    </div>
+
+                    <button onclick="submitDonation()" id="btn-donate-execute" class="w-full py-4 text-white font-extrabold rounded-xl shadow-lg transition-all btn-scale flex items-center justify-center gap-2"></button>
+
+                    <!-- Success Widget Feedback Overlay (Injected on submission to avoid alert blocks) -->
+                    <div id="donation-thanks-overlay" class="absolute inset-0 bg-white rounded-3xl flex flex-col items-center justify-center p-8 text-center transition-all duration-500 translate-y-full opacity-0 pointer-events-none">
+                        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-6">
+                            <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-2xl font-black mb-2 text-slate-900" id="thanks-title">Ďakujeme Vám!</h3>
+                        <p class="text-slate-500 text-sm mb-6 max-w-xs" id="thanks-body">Váš dar prispieva k reálnej pomoci tam, kde je to najviac potrebné. Potvrdenie sme odoslali na registračný e-mail.</p>
+                        <button onclick="resetDonationWidget()" class="px-6 py-2 bg-slate-900 text-white font-bold rounded-xl text-xs hover:bg-slate-800 transition-all">Návrat k daru</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Active Appeals / Verified stories -->
+        <section id="appeals" class="py-24 bg-white border-y border-slate-200">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span id="appeals-section-badge" class="text-rose-600 font-extrabold tracking-widest text-xs uppercase block mb-2">Aktuálne zbierky</span>
+                    <h2 id="appeals-section-title" class="text-3xl md:text-5xl font-black tracking-tight">Príbehy, ktorým spoločne pomáhame</h2>
+                    <p id="appeals-section-desc" class="text-slate-500 mt-4 leading-relaxed"></p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="appeals-grid-container">
+                    <!-- Cards will be populated dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities Grid -->
+        <section id="services" class="py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 text-center md:text-left">
+                    <div class="max-w-xl mx-auto md:mx-0">
+                        <h2 class="text-3xl md:text-4xl font-black mb-4" id="section-services-title"></h2>
+                        <div class="w-20 h-1 rounded-full mb-4 mx-auto md:mx-0 transition-colors duration-500" id="accent-line"></div>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8" id="services-container"></div>
+            </div>
+        </section>
+
+        <!-- Financial & Impact Stats -->
+        <section class="py-20 bg-slate-900 text-white relative overflow-hidden">
+            <div class="absolute -top-32 -left-32 w-96 h-96 bg-rose-900/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-emerald-950/20 rounded-full blur-3xl"></div>
+
+            <div class="max-w-7xl mx-auto px-4 relative z-10 text-center">
+                <h3 class="text-xs font-black tracking-widest text-brand-accent uppercase mb-4" id="label-stats-banner">Priebežný prehľad a čísla</h3>
+                <h2 class="text-3xl md:text-4xl font-black mb-16" id="label-stats-heading">Transparentné výsledky za rok 2025</h2>
+                
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="p-8 bg-slate-800/50 border border-slate-800 rounded-3xl">
+                        <div class="text-4xl md:text-5xl font-black text-rose-500 mb-2">128 450 €</div>
+                        <p class="text-xs uppercase tracking-widest font-bold text-slate-400" id="stat-raised">Vyzbieraných prostriedkov</p>
+                    </div>
+                    <div class="p-8 bg-slate-800/50 border border-slate-800 rounded-3xl">
+                        <div class="text-4xl md:text-5xl font-black text-white mb-2" id="stat-cases-val">429 +</div>
+                        <p class="text-xs uppercase tracking-widest font-bold text-slate-400" id="stat-cases-lbl">Vyriešených žiadostí o pomoc</p>
+                    </div>
+                    <div class="p-8 bg-slate-800/50 border border-slate-800 rounded-3xl">
+                        <div class="text-4xl md:text-5xl font-black text-brand-accent mb-2">1 240</div>
+                        <p class="text-xs uppercase tracking-widest font-bold text-slate-400" id="stat-donors">Aktívnych darcov</p>
+                    </div>
+                    <div class="p-8 bg-slate-800/50 border border-slate-800 rounded-3xl">
+                        <div class="text-4xl md:text-5xl font-black text-emerald-400 mb-2">100 %</div>
+                        <p class="text-xs uppercase tracking-widest font-bold text-slate-400" id="stat-transparent">Záväzok transparentnosti</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team & Trust Section -->
+        <section id="team" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span id="team-section-badge" class="text-slate-500 font-extrabold tracking-widest text-xs uppercase block mb-2">Sme tu pre vás</span>
+                    <h2 id="team-section-title" class="text-3xl md:text-5xl font-black tracking-tight">Zakladatelia, tím a správna rada</h2>
+                    <p id="team-section-desc" class="text-slate-500 mt-4 leading-relaxed"></p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8" id="team-grid-container">
+                    <!-- Members populated dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Transparency & Involvement Section -->
+        <section id="transparency" class="py-24 bg-slate-50 border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12">
+                <!-- Document & Financial Transparency Panel -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-black mb-6 flex items-center gap-3">
+                            <i data-lucide="file-text" class="text-brand-accent"></i>
+                            <span id="transparency-title"></span>
+                        </h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6" id="transparency-desc-label">Sledujeme najprísnejšie etické kódexy darcovstva. Všetky naše oficiálne registratúry, zakladajúce stanovy a výkazy hospodárenia sú kedykoľvek k stiahnutiu nižšie.</p>
+                        <div class="space-y-4" id="transparency-links-container">
+                            <!-- Instantiated dynamically -->
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-slate-100 text-[11px] text-slate-400 uppercase tracking-wider">
+                        Registračný orgán: Ministerstvo vnútra SR pod číslom VVS/1-900/90-64215
+                    </div>
+                </div>
+
+                <!-- Volunteer Activation Panel with dynamic form -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm relative overflow-hidden" id="volunteer-panel">
+                    <div>
+                        <h3 class="text-2xl font-black mb-4 flex items-center gap-3">
+                            <i data-lucide="users-round" class="text-brand-accent"></i>
+                            <span id="volunteer-title"></span>
+                        </h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6" id="volunteer-desc"></p>
+                    </div>
+                    
+                    <!-- Volunteer inline recruitment form -->
+                    <form id="volunteer-form" onsubmit="submitVolunteerForm(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1" id="lbl-vol-name">Celé meno</label>
+                            <input type="text" required id="vol-name" class="w-full px-4 py-2 border border-slate-200 rounded-lg text-sm focus:border-rose-500 focus:outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1" id="lbl-vol-email">E-mail</label>
+                            <input type="email" required id="vol-email" class="w-full px-4 py-2 border border-slate-200 rounded-lg text-sm focus:border-rose-500 focus:outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1" id="lbl-vol-city">Mesto / Región</label>
+                            <input type="text" required id="vol-city" class="w-full px-4 py-2 border border-slate-200 rounded-lg text-sm focus:border-rose-500 focus:outline-none transition-colors">
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-slate-900 text-white font-extrabold rounded-xl text-center hover:bg-slate-850 transition-all btn-scale flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span id="volunteer-cta"></span>
+                        </button>
+                    </form>
+
+                    <!-- Successful Volunteer Application Feedback Overlay -->
+                    <div id="volunteer-thanks-overlay" class="absolute inset-0 bg-white flex flex-col items-center justify-center p-8 text-center transition-all duration-500 translate-y-full opacity-0 pointer-events-none">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-4">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-black mb-2 text-slate-900" id="vol-thanks-title">Prihláška úspešne odoslaná!</h4>
+                        <p class="text-slate-500 text-xs mb-6 max-w-xs" id="vol-thanks-desc">Ďakujeme za váš záujem pomáhať. Naši koordinátori dobrovoľníkov vás budú v najbližších dňoch priamo kontaktovať.</p>
+                        <button onclick="resetVolunteerForm()" class="px-5 py-2 bg-slate-900 text-white font-bold rounded-lg text-xs hover:bg-slate-800 transition-all">Nový formulár</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-24 bg-white">
+            <div class="max-w-3xl mx-auto px-4">
+                <h2 class="text-3xl font-black mb-12 text-center" id="section-faq-title"></h2>
+                <div id="faq-container" class="space-y-4"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-20 pb-10 px-4">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-16 border-b border-slate-800 pb-16">
+            <div>
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 bg-brand-primary rounded-lg flex items-center justify-center text-sm font-extrabold text-white">H</div>
+                    <span class="font-bold tracking-tighter text-xl">HLAS REPUBLIKY</span>
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6" id="footer-about"></p>
+                <!-- Trust validation Badge -->
+                <div class="inline-flex items-center gap-2 p-3 bg-slate-950 rounded-xl border border-slate-800">
+                    <i data-lucide="shield-alert" class="w-5 h-5 text-rose-500"></i>
+                    <span class="text-[10px] text-slate-400 uppercase tracking-widest font-black leading-none block">Dôveryhodné občianske<br>združenie</span>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-bold text-xs uppercase tracking-[0.2em] text-slate-500 mb-8" id="footer-contact-label"></h4>
+                <ul class="space-y-4 text-sm">
+                    <li class="flex items-start gap-4">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-brand-primary mt-0.5" aria-hidden="true"></i>
+                        <span class="text-slate-300">Žilinská 7028/1<br>811 05 Bratislava, SK</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <i data-lucide="phone" class="w-5 h-5 text-brand-primary" aria-hidden="true"></i>
+                        <a href="tel:+421904400867" class="text-slate-300 hover:text-white transition-colors font-bold">+421 904 400 867</a>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <i data-lucide="mail" class="w-5 h-5 text-brand-primary" aria-hidden="true"></i>
+                        <a href="mailto:info@cepol.pro" class="text-slate-300 hover:text-white transition-colors font-bold">info@cepol.pro</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-xs uppercase tracking-[0.2em] text-slate-500 mb-8" id="footer-legal-label"></h4>
+                <div class="p-6 rounded-xl bg-slate-800/50 border border-slate-700 mb-4">
+                    <p class="font-bold text-sm text-white mb-2">OZ HLAS REPUBLIKY</p>
+                    <p class="text-xs text-slate-400 mb-1">IČO: 54954819</p>
+                    <p class="text-xs text-slate-400 mb-1">DIČ: 2121811562</p>
+                    <p class="text-xs text-slate-400">Právna forma: Občianske združenie</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Expanded Sub-Footer for Compliance & Modals -->
+        <div class="max-w-7xl mx-auto mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-[10px] uppercase tracking-widest">
+            <div>
+                &copy; 2026 HLAS REPUBLIKY &bull; Všeobecne prospešné služby
+            </div>
+            <div class="flex gap-6">
+                <button onclick="toggleModal('privacy')" id="link-privacy" class="hover:text-white transition-colors cursor-pointer outline-none focus:text-white"></button>
+                <button onclick="toggleModal('terms')" id="link-terms" class="hover:text-white transition-colors cursor-pointer outline-none focus:text-white"></button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Compliance Modals -->
+    <div id="modal-container" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 transition-all duration-300 opacity-0 pointer-events-none">
+        <div class="bg-white text-slate-900 rounded-3xl max-w-2xl w-full max-h-[80vh] flex flex-col shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300">
+            <div class="p-6 border-b border-slate-200 flex justify-between items-center">
+                <h3 id="modal-header-title" class="font-black text-xl text-slate-900"></h3>
+                <button onclick="toggleModal(null)" class="p-2 hover:bg-slate-100 rounded-full transition-colors focus:outline-none">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div id="modal-body-content" class="p-8 overflow-y-auto text-slate-600 text-sm leading-relaxed space-y-4">
+                <!-- Swapped dynamic content -->
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-200 text-right">
+                <button onclick="toggleModal(null)" class="px-6 py-2 bg-slate-900 text-white font-bold text-xs rounded-xl hover:bg-slate-800 transition-colors">Zatvoriť / Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DB = {
+            ORG: { PHONE: "+421904400867", EMAIL: "info@cepol.pro" },
+            THEME: { ACTION: "#E11D48", GROUP: "#1E293B" },
+            I18N: {
+                SK: {
+                    NAV: { ACTIVITIES: "Aktivity", HELP: "Podpora", APPEALS: "Aktuálne výzvy", TRANSPARENCY: "Transparentnosť", TEAM: "Náš tím" },
+                    MODES: { ACTION: "POMOC OBČANOM", GROUP: "DLHODOBÉ PROJEKTY" },
+                    BADGES: { ACTION: "INDIVIDUÁLNA ASISTENCIA", GROUP: "CELOSPOLOČENSKÝ ROZVOJ" },
+                    HERO: {
+                        H1_A: "Stojíme pri vás v najťažších chvíľach",
+                        P_A: "Poskytujeme pomocnú ruku občanom, rodinám a bezbranným, ktorí sa ocitli v neriešiteľnej životnej situácii. Vaša dôvera a práva sú naším motorom.",
+                        CTA_A: "POŽIADAŤ O ASISTENCIU",
+                        H1_G: "Budujeme zdravšiu budúcnosť spoločne",
+                        P_G: "Realizujeme dlhodobé rozvojové programy v oblasti neformálneho vzdelávania, podpory kultúrnych hodnôt a pomoci znevýhodneným komunitám.",
+                        CTA_G: "ZAPOJIŤ SA DO PROJEKTU",
+                        SEC: "AKO POMÁHAME",
+                        SUPPORT: "PODPORIŤ DAROM"
+                    },
+                    SECTIONS: { SERVICES: "Hlavné oblasti pomoci", FAQ: "Často kladené otázky", CONTACT: "Kontakt", LEGAL: "Údaje o združení" },
+                    DONATION: {
+                        SUBTITLE: "Každé euro sa počíta",
+                        TITLE: "Vaša pomoc vracia ľuďom šancu na slušný život",
+                        DESC: "Združenie HLAS REPUBLIKY je financované z transparentných príspevkov širokej verejnosti. Každý váš dar priamo doručuje pomoc alebo buduje trvalo udržateľnú inklúziu pre komunity na celom Slovensku.",
+                        BANK_LABEL_TITLE: "Údaje pre priamy prevod",
+                        SELECT_METHOD: "Vyberte spôsob platby",
+                        BTN_EXECUTE: "Odoslať bezpečný dar v hodnote ",
+                        FREQUENCY_MONTHLY: "Mesačne",
+                        FREQUENCY_ONCE: "Jednorazovo",
+                        THANK_TITLE: "Ďakujeme za Vašu dôveru!",
+                        THANK_BODY: "Váš dar sme zaevidovali na transparentnom účte. Finančné správy a výkazy zverejňujeme štvrťročne."
+                    },
+                    APPEALS: {
+                        BADGE: "Aktívne verejné zbierky",
+                        TITLE: "Zapojte sa do adresnej pomoci",
+                        DESC: "Nasledujúce verejné projekty boli preverené našimi právnikmi a sociálnymi koordinátormi. Všetky darované prostriedky smerujú adresne.",
+                        GOAL: "Cieľ",
+                        RAISED: "Vyzbierané",
+                        DONATE_CTA: "Pomôcť hneď",
+                        VERIFIED: "Overená výzva",
+                        DATA: {
+                            ACTION: [
+                                {T: "Liečba pre Matúška (3 roky)", D: "Špecializovaná neurorehabilitácia po ťažkom pôrodnom poranení. Rodina potrebuje okamžité prostriedky na úhradu procedúr v rehabilitačnom stredisku.", G: 6500, R: 4920, I: "health.jpg"},
+                                {T: "Zariadenie pre rodinu v núdzi", D: "Nákup základného materiálneho vybavenia, hygienických potrieb a dreva na zimu pre slobodnú mamičku troch školopovinných detí.", G: 2000, R: 1850, I: "family.jpg"},
+                                {T: "Právna obhajoba p. Juraja", D: "Zastupovanie staršieho občana, ktorý sa stal obeťou nekalého konania nebankovej spoločnosti a hrozí mu nútená exekúcia bytu.", G: 1500, R: 750, I: "advocate.jpg"}
+                            ],
+                            GROUP: [
+                                {T: "Knižnice pre vidiecke školy", D: "Zakladanie a dovybavenie moderných čitateľských kútikov na dvoch základných školách v znevýhodnených regiónoch východného Slovenska.", G: 8000, R: 3200, I: "school.jpg"},
+                                {T: "Obnova komunitných sadov", D: "Dobrovoľnícke sadenie pôvodných starých ovocných stromov s cieľom navrátiť biodiverzitu a vytvoriť spoločný priestor pre rodiny.", G: 3500, R: 2900, I: "orchard.jpg"},
+                                {T: "Športové dni pre znevýhodnených", D: "Organizácia letného integračného kempu pre deti z detských domovov, rodín v kríze a deti s telesným obmedzením.", G: 5000, R: 4800, I: "sports.jpg"}
+                            ]
+                        }
+                    },
+                    TRANSPARENCY: {
+                        TITLE: "Transparentnosť a dokumenty",
+                        VOLUNTEER_TITLE: "Darujte svoj čas a zručnosti",
+                        VOLUNTEER_DESC: "Hľadáme talentovaných koordinátorov, technikov a administratívnych asistentov pre realizáciu sociálnych programov.",
+                        VOLUNTEER_CTA: "ODOSLAŤ PRIHLÁŠKU DOBROVOĽNÍKA",
+                        DOCS: [
+                            { NAME: "Stanovy OZ HLAS REPUBLIKY (PDF)", LINK: "#" },
+                            { NAME: "Finančná a výročná správa za rok 2024", LINK: "#" },
+                            { NAME: "Sadzobník a pravidlá rozdeľovania fondov", LINK: "#" }
+                        ]
+                    },
+                    COMPLIANCE: {
+                        PRIVACY: "Ochrana osobných údajov (GDPR)",
+                        TERMS: "Pravidlá darovania a vrátenia",
+                        PRIVACY_CONTENT: `
+                            <strong>Zásady ochrany osobných údajov (GDPR)</strong><br><br>
+                            Združenie HLAS REPUBLIKY, so sídlom Žilinská 7028/1, 811 05 Bratislava, IČO: 54954819 spracúva Vaše osobné údaje v súlade s nariadením EP a Rady (EÚ) 2016/679 (GDPR) a zákonom č. 18/2018 Z.z.<br><br>
+                            <strong>Aké údaje spracúvame?</strong><br>
+                            Získavame najmä Vaše meno, priezvisko, e-mailovú adresu, telefónne číslo, informáciu o výške daru a číslo bankového účtu, z ktorého bol dar zaslaný.<br><br>
+                            <strong>Účel spracúvania:</strong><br>
+                            Vaše údaje sú nevyhnutné pre správne účtovné zaevidovanie darov, vyhotovenie potvrdení pre daňové účely, komunikáciu s darcami a spracovanie prihlášok pre dobrovoľníkov.<br><br>
+                            <strong>Doba uchovávania:</strong><br>
+                            Osobné údaje uchovávame po dobu vyžadovanú zákonom o účtovníctve SR, spravidla 10 rokov. Prihlášky dobrovoľníkov uchovávame najviac 3 roky od ich odoslania.<br><br>
+                            Máte právo na prístup k svojim údajom, opravu, vymazanie (právo na zabudnutie) alebo obmedzenie ich spracúvania. Kontaktujte nás na: <strong>info@cepol.pro</strong>.
+                        `,
+                        TERMS_CONTENT: `
+                            <strong>Pravidlá darovania a podmienky poskytnutia príspevku</strong><br><br>
+                            Tento dokument definuje pravidlá a zmluvné vzťahy medzi darcom (užívateľom portálu) a obdarovaným (OZ HLAS REPUBLIKY, IČO: 54954819).<br><br>
+                            <strong>1. Spôsoby podpory:</strong><br>
+                            Dary môžu byť poskytnuté bezhotovostne prostredníctvom platobnej karty, QR kódu, priameho bankového prevodu alebo zaslaním darcovskej SMS.<br><br>
+                            <strong>2. Využitie prostriedkov:</strong><br>
+                            Pokiaľ darca neurčí inak (napr. výberom konkrétnej adresnej výzvy), dar je pripísaný do všeobecného fondu solidarity združenia. Tieto prostriedky sa prioritne využívajú na bezplatné právne poradenstvo a akútnu humanitárnu pomoc občanom v núdzi.<br><br>
+                            <strong>3. Vrátenie daru:</strong><br>
+                            Každý dar je jednostranným bezodplatným úkonom a právne sa riadi Občianskym zákonníkom SR. Vrátenie daru je možné iba v ojedinelých, preukázateľných prípadoch (napr. zneužitie platobnej karty treťou stranou), ak o to darca požiada písomne do 14 dní od transakcie.<br><br>
+                            <strong>4. Reklamácie:</strong><br>
+                            Ak narazíte na akékoľvek nezrovnalosti pri spracovaní vašej platby, kontaktujte nás obratom na: <strong>info@cepol.pro</strong>.
+                        `
+                    },
+                    TEAM: {
+                        BADGE: "Ľudia za našou víziou",
+                        TITLE: "Kto riadi a zastrešuje naše aktivity",
+                        DESC: "Zodpovedné hospodárenie a odborný prístup sú pre nás dôležité. Náš tím tvoria etablovaní odborníci a vytrvalí komunitní pracovníci.",
+                        DATA: [
+                            {N: "Mgr. Peter Kováč", R: "Predseda & Zakladateľ", I: "peter.jpg"},
+                            {N: "JUDr. Mária Horváthová", R: "Právna asistentka & Ochrana práv", I: "maria.jpg"},
+                            {N: "Ing. Michal Belák", R: "Finančný hospodár", I: "michal.jpg"},
+                            {N: "Bc. Veronika Szabóová", R: "Hlavná koordinátorka pomoci", I: "veronika.jpg"}
+                        ]
+                    },
+                    SERVICES: {
+                        ACTION: [
+                            {T: "Občianske poradenstvo", D: "Pomáhame zorientovať sa v spleti legislatívy a poskytujeme základné sociálne poradenstvo pre zraniteľných občanov.", I: "users"},
+                            {T: "Sociálna asistencia", D: "Priame sprevádzanie rodín v krízových situáciách a pomoc pri komunikácii s úradmi a sociálnou kuratelou.", I: "heart"},
+                            {T: "Ochrana práv", D: "Zastávame sa práv a záujmov bežných občanov pred neférovými praktikami a inštitucionálnou nečinnosťou.", I: "shield-check"}
+                        ],
+                        GROUP: [
+                            {T: "Vzdelávacie programy", D: "Organizujeme interaktívne workshopy pre zvýšenie právnej a finančnej gramotnosti v odľahlých regiónoch.", I: "book-open"},
+                            {T: "Podpora kultúry", D: "Budujeme lokálne partnerstvá na zachovanie komunitných hodnôt, lokálnych tradícií a rozvoj pamiatok.", I: "landmark"},
+                            {T: "Udržateľný rozvoj", D: "Posilňujeme kapacity regionálnych neziskových projektov a podporujeme ekologicky prospešné iniciatívy.", I: "map"}
+                        ]
+                    },
+                    FAQ: {
+                        ACTION: [
+                            {Q: "Kto môže reálne požiadať o pomoc?", A: "Ktokoľvek, kto sa ocitne v zložitej sociálnej, finančnej či právnej situácii na území SR. Každá žiadosť prechádza posúdením našich koordinátorov."},
+                            {Q: "Sú vaše právne služby spoplatnené?", A: "Nie. Naše občianske poradenstvo je v súlade so stanovami združenia poskytované občanom bezplatne."}
+                        ],
+                        GROUP: [
+                            {Q: "Ako kontrolujete využitie darovaných prostriedkov?", A: "Každá zbierka má priradený variabilný symbol a dary sa čerpajú výhradne na preukázané faktúry a výdavky. Všetky dokumenty archivujeme."},
+                            {Q: "Môže naša obec požiadať o grant?", A: "Áno, v rámci regionálneho rozvoja pravidelne vyhlasujeme menšie výzvy na podporu komunitných projektov."}
+                        ]
+                    },
+                    ABOUT: "Sme nezávislé občianske združenie zamerané na okamžitú pomoc ľuďom v núdzi, sociálnu inklúziu a všestranný komunitný rozvoj na Slovensku."
+                },
+                EN: {
+                    NAV: { ACTIVITIES: "Activities", HELP: "Support", APPEALS: "Active Appeals", TRANSPARENCY: "Transparency", TEAM: "Our Team" },
+                    MODES: { ACTION: "CITIZEN AID", GROUP: "LONG-TERM PROJECTS" },
+                    BADGES: { ACTION: "INDIVIDUAL ASSISTANCE", GROUP: "COMMUNITY DEVELOPMENT" },
+                    HERO: {
+                        H1_A: "Standing by you in the most difficult times",
+                        P_A: "Providing a helping hand to citizens, families, and the vulnerable in complex crises. Your trust and human rights are our main mission.",
+                        CTA_A: "APPLY FOR ASSISTANCE",
+                        H1_G: "Building a healthier future together",
+                        P_G: "Implementing long-term development programs in non-formal education, preservation of cultural values, and support for marginalized communities.",
+                        CTA_G: "JOIN THE PROJECTS",
+                        SEC: "HOW WE HELP",
+                        SUPPORT: "SUPPORT BY DONATION"
+                    },
+                    SECTIONS: { SERVICES: "Key Areas of Support", FAQ: "Frequently Asked Questions", CONTACT: "Contact Us", LEGAL: "Organization Info" },
+                    DONATION: {
+                        SUBTITLE: "Every Euro counts",
+                        TITLE: "Your assistance gives people a chance for a decent life",
+                        DESC: "HLAS REPUBLIKY is funded by transparent donations from the public. Every donation directly provides emergency relief or helps build long-term sustainability.",
+                        BANK_LABEL_TITLE: "Direct Bank Transfer Info",
+                        SELECT_METHOD: "Select payment method",
+                        BTN_EXECUTE: "Send secure donation of ",
+                        FREQUENCY_MONTHLY: "Monthly",
+                        FREQUENCY_ONCE: "One-time",
+                        THANK_TITLE: "Thank you for your trust!",
+                        THANK_BODY: "We registered your contribution. Financial statements are published quarterly on our public ledger."
+                    },
+                    APPEALS: {
+                        BADGE: "Active Public Campaigns",
+                        TITLE: "Participate in targeted assistance",
+                        DESC: "The following public projects have been thoroughly verified by our legal experts and social coordinators. 100% of proceeds go to the recipient.",
+                        GOAL: "Goal",
+                        RAISED: "Raised",
+                        DONATE_CTA: "Donate Now",
+                        VERIFIED: "Verified Appeal",
+                        DATA: {
+                            ACTION: [
+                                {T: "Medical therapy for Matúš (3 yo)", D: "Specialized neurorehabilitation after severe childbirth complications. The family needs urgent funding for the clinical sessions.", G: 6500, R: 4920, I: "health.jpg"},
+                                {T: "Emergency winter supply", D: "Providing warm clothing, basic food packs, and firewood for a single mother with three young children.", G: 2000, R: 1850, I: "family.jpg"},
+                                {T: "Legal defense for Mr. Juraj", D: "Representing a senior citizen facing predatory micro-lending debt collection that threatens his home.", G: 1500, R: 750, I: "advocate.jpg"}
+                            ],
+                            GROUP: [
+                                {T: "Libraries for rural schools", D: "Founding and building modern reading spots in two primary schools located in marginalized communities in Eastern Slovakia.", G: 8000, R: 3200, I: "school.jpg"},
+                                {T: "Orchard revitalization", D: "Volunteer planting of traditional heirloom fruit trees to return local biodiversity and create green community gardens.", G: 3500, R: 2900, I: "orchard.jpg"},
+                                {T: "Sports days for integrated children", D: "Summer integration camp for youth from state care institutions, low-income homes, and disabled children.", G: 5000, R: 4800, I: "sports.jpg"}
+                            ]
+                        }
+                    },
+                    TRANSPARENCY: {
+                        TITLE: "Transparency & Governance Documents",
+                        VOLUNTEER_TITLE: "Give your time & skills",
+                        VOLUNTEER_DESC: "We are always looking for passionate community organizers, techies, and social administrative assistants to help run our programs.",
+                        VOLUNTEER_CTA: "SUBMIT VOLUNTEER REGISTRATION",
+                        DOCS: [
+                            { NAME: "HLAS REPUBLIKY NGO Statutes (PDF)", LINK: "#" },
+                            { NAME: "Annual Financial Statement 2024", LINK: "#" },
+                            { NAME: "Fund Allocation Rules & Guidelines", LINK: "#" }
+                        ]
+                    },
+                    COMPLIANCE: {
+                        PRIVACY: "Privacy Policy (GDPR)",
+                        TERMS: "Donation Terms & Conditions",
+                        PRIVACY_CONTENT: `
+                            <strong>Privacy Policy (GDPR)</strong><br><br>
+                            The Civic Association HLAS REPUBLIKY, with registered seat at Žilinská 7028/1, 811 05 Bratislava, ID: 54954819, processes your personal data in accordance with Regulation (EU) 2016/679 (GDPR) and Slovak Law No. 18/2018 Coll.<br><br>
+                            <strong>What data do we collect?</strong><br>
+                            We collect your name, surname, e-mail address, telephone number, payment history, and associated bank accounts.<br><br>
+                            <strong>Purpose of processing:</strong><br>
+                            To maintain legal accounting records of donations, deliver tax exemption slips, communicate with donors, and review volunteer applications.<br><br>
+                            <strong>Retention period:</strong><br>
+                            We hold transaction details for up to 10 years as required by the Accounting Act of the Slovak Republic. Volunteer forms are kept for a maximum of 3 years.<br><br>
+                            You have the right to request access, rectification, deletion, or restriction of your data. Contact us at <strong>info@cepol.pro</strong>.
+                        `,
+                        TERMS_CONTENT: `
+                            <strong>Donation Terms & Conditions</strong><br><br>
+                            This document defines the rules of donor interaction and legal terms between the Donor and the NGO (HLAS REPUBLIKY, Tax ID: 54954819).<br><br>
+                            <strong>1. Support Methods:</strong><br>
+                            Donations are submitted securely via credit/debit card, instant mobile payments, direct wire transfer, or SMS campaigns.<br><br>
+                            <strong>2. Resource Allocation:</strong><br>
+                            Unless explicitly selected by the donor, all donations are categorized into the General Solidarity Fund. These are utilized for free guidance and emergency civic relief.<br><br>
+                            <strong>3. Refund Policy:</strong><br>
+                            A donation is a non-refundable gratuitous act. Refunds are only evaluated under extreme circumstances (such as proven payment instrument fraud) requested within 14 days.<br><br>
+                            <strong>4. Contact details:</strong><br>
+                            For transaction adjustments, write to: <strong>info@cepol.pro</strong>.
+                        `
+                    },
+                    TEAM: {
+                        BADGE: "People behind the vision",
+                        TITLE: "Our Leadership and Advisory Council",
+                        DESC: "Accountability and professional work are paramount. Our team consists of active civil rights defenders and experienced administrators.",
+                        DATA: [
+                            {N: "Mgr. Peter Kováč", R: "Chairman & Founder", I: "peter.jpg"},
+                            {N: "JUDr. Mária Horváthová", R: "Legal Counsel & Advocacy", I: "maria.jpg"},
+                            {N: "Ing. Michal Belák", R: "Treasurer & Compliance", I: "michal.jpg"},
+                            {N: "Bc. Veronika Szabóová", R: "Lead Aid Coordinator", I: "veronika.jpg"}
+                        ]
+                    },
+                    SERVICES: {
+                        ACTION: [
+                            {T: "Civil Guidance", D: "Navigating legislative landscapes and securing fundamental welfare resources for people in emergencies.", I: "users"},
+                            {T: "Social Assistance", D: "Comprehensive tracking of complex family issues, crisis counseling, and guidance before municipal offices.", I: "heart"},
+                            {T: "Advocacy & Rights", D: "Defending regular citizens against predatory lending schemes and local administrative negligence.", I: "shield-check"}
+                        ],
+                        GROUP: [
+                            {T: "Educational Programs", D: "Interactive field workshops to raise financial literacy and civil law comprehension in remote territories.", I: "book-open"},
+                            {T: "Cultural Integrity", D: "Fostering partnerships to sustain traditional local values, heritage projects, and community structures.", I: "landmark"},
+                            {T: "Regional Development", D: "Empowering regional civic platforms, volunteer activities, and local ecological improvements.", I: "map"}
+                        ]
+                    },
+                    FAQ: {
+                        ACTION: [
+                            {Q: "Who can request emergency aid?", A: "Any legal citizen facing severe welfare, legal, or social blockades in Slovakia. All submissions are vetted by our case workers."},
+                            {Q: "Are your legal consultations free of charge?", A: "Yes, all counseling rendered by our civic defense division is entirely free of charge."}
+                        ],
+                        GROUP: [
+                            {Q: "How are donor funds tracked?", A: "Each separate campaign has a distinct variable symbol. Expenditures are strictly tied to actual invoice processing.", Q: "Can municipalities apply for regional funding?", A: "Yes, we regularly open up localized micro-grant schemes for cultural or natural restorations."}
+                        ]
+                    },
+                    ABOUT: "We are an independent civil platform specialized in emergency social aid, legal defense, and long-term sustainable regional growth across Slovakia."
+                }
+            }
+        };
+
+        // Active Application State
+        let state = {
+            lang: 'SK',
+            mode: 'ACTION',
+            donation: {
+                frequency: 'monthly',
+                amount: 30
+            }
+        };
+
+        function setLang(l) { 
+            state.lang = l; 
+            updateUI(); 
+        }
+
+        function setMode(m) { 
+            state.mode = m; 
+            updateUI(); 
+        }
+
+        // Interactive Donation Preset Selector
+        function setPresetAmount(val) {
+            const btnCustom = document.getElementById('btn-custom-trigger');
+            const customInput = document.getElementById('custom-amount-wrapper');
+            
+            if (val === 'custom') {
+                state.donation.amount = 0;
+                customInput.classList.remove('hidden');
+                btnCustom.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-600');
+            } else {
+                state.donation.amount = val;
+                customInput.classList.add('hidden');
+                btnCustom.classList.remove('bg-rose-50', 'border-rose-500', 'text-rose-600');
+            }
+
+            // Sync visual button selection state
+            document.querySelectorAll('.btn-amount-preset').forEach(btn => {
+                if (btn.getAttribute('data-val') == val) {
+                    btn.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-600');
+                } else {
+                    btn.classList.remove('bg-rose-50', 'border-rose-500', 'text-rose-600');
+                }
+            });
+
+            updateDonationButtonLabel();
+        }
+
+        function calculateCustom() {
+            const val = parseFloat(document.getElementById('input-custom-amount').value) || 0;
+            state.donation.amount = val;
+            updateDonationButtonLabel();
+        }
+
+        function setDonationFrequency(freq) {
+            state.donation.frequency = freq;
+            const btnMonthly = document.getElementById('btn-freq-monthly');
+            const btnOnce = document.getElementById('btn-freq-once');
+            const isSK = state.lang === 'SK';
+
+            if (freq === 'monthly') {
+                btnMonthly.className = "w-1/2 py-2.5 rounded-lg text-sm font-black transition-all duration-200 bg-white shadow-sm text-slate-900";
+                btnOnce.className = "w-1/2 py-2.5 rounded-lg text-sm font-black transition-all duration-200 text-slate-500";
+            } else {
+                btnOnce.className = "w-1/2 py-2.5 rounded-lg text-sm font-black transition-all duration-200 bg-white shadow-sm text-slate-900";
+                btnMonthly.className = "w-1/2 py-2.5 rounded-lg text-sm font-black transition-all duration-200 text-slate-500";
+            }
+            updateDonationButtonLabel();
+        }
+
+        function updateDonationButtonLabel() {
+            const btn = document.getElementById('btn-donate-execute');
+            const langData = DB.I18N[state.lang].DONATION;
+            btn.innerText = `${langData.BTN_EXECUTE} ${state.donation.amount} € ${state.donation.frequency === 'monthly' ? '/ mes.' : ''}`;
+        }
+
+        // Secure simulation of payments (Avoiding alerts as instructed)
+        function submitDonation() {
+            const overlay = document.getElementById('donation-thanks-overlay');
+            const langData = DB.I18N[state.lang].DONATION;
+            
+            // Populate dynamic localized feedback texts
+            document.getElementById('thanks-title').innerText = langData.THANK_TITLE;
+            document.getElementById('thanks-body').innerText = langData.THANK_BODY;
+            
+            overlay.classList.remove('translate-y-full', 'opacity-0', 'pointer-events-none');
+            overlay.classList.add('translate-y-0', 'opacity-100');
+        }
+
+        function resetDonationWidget() {
+            const overlay = document.getElementById('donation-thanks-overlay');
+            overlay.classList.add('translate-y-full', 'opacity-0', 'pointer-events-none');
+            overlay.classList.remove('translate-y-0', 'opacity-100');
+        }
+
+        // Volunteer form handling
+        function submitVolunteerForm(event) {
+            event.preventDefault();
+            const overlay = document.getElementById('volunteer-thanks-overlay');
+            overlay.classList.remove('translate-y-full', 'opacity-0', 'pointer-events-none');
+            overlay.classList.add('translate-y-0', 'opacity-100');
+        }
+
+        function resetVolunteerForm() {
+            document.getElementById('volunteer-form').reset();
+            const overlay = document.getElementById('volunteer-thanks-overlay');
+            overlay.classList.add('translate-y-full', 'opacity-0', 'pointer-events-none');
+            overlay.classList.remove('translate-y-0', 'opacity-100');
+        }
+
+        // Compliance / Policy Modals Trigger
+        function toggleModal(type) {
+            const container = document.getElementById('modal-container');
+            const inner = container.querySelector('div');
+            const titleEl = document.getElementById('modal-header-title');
+            const bodyEl = document.getElementById('modal-body-content');
+            const lang = DB.I18N[state.lang].COMPLIANCE;
+
+            if (!type) {
+                // Close Modal
+                container.classList.add('opacity-0', 'pointer-events-none');
+                inner.classList.add('scale-95');
+                return;
+            }
+
+            if (type === 'privacy') {
+                titleEl.innerText = lang.PRIVACY;
+                bodyEl.innerHTML = lang.PRIVACY_CONTENT;
+            } else if (type === 'terms') {
+                titleEl.innerText = lang.TERMS;
+                bodyEl.innerHTML = lang.TERMS_CONTENT;
+            }
+
+            container.classList.remove('opacity-0', 'pointer-events-none');
+            inner.classList.remove('scale-95');
+        }
+
+        // Main Visual UI Rendering Engine
+        function updateUI() {
+            const t = DB.I18N[state.lang];
+            const isAction = state.mode === 'ACTION';
+            const color = isAction ? DB.THEME.ACTION : DB.THEME.GROUP;
+
+            // Update DOM HTML attribute for SEO spiders
+            document.documentElement.lang = state.lang.toLowerCase();
+            document.body.setAttribute('data-intent', state.mode);
+
+            // Active header language switch styling
+            document.getElementById('lang-sk').className = state.lang === 'SK' ? 'lang-active font-extrabold py-1' : 'text-slate-400 font-bold py-1';
+            document.getElementById('lang-en').className = state.lang === 'EN' ? 'lang-active font-extrabold py-1' : 'text-slate-400 font-bold py-1';
+            
+            // Header actions localization
+            document.getElementById('nav-activities').innerText = t.NAV.ACTIVITIES;
+            document.getElementById('nav-how-to-help').innerText = t.NAV.HELP;
+            document.getElementById('nav-appeals').innerText = t.NAV.APPEALS;
+            document.getElementById('nav-transparency').innerText = t.NAV.TRANSPARENCY;
+            document.getElementById('nav-team').innerText = t.NAV.TEAM;
+
+            const btnA = document.getElementById('btn-mode-action');
+            const btnG = document.getElementById('btn-mode-group');
+            btnA.innerText = t.MODES.ACTION;
+            btnG.innerText = t.MODES.GROUP;
+            btnA.className = `px-4 py-1.5 rounded-full text-xs font-black transition-all duration-300 ${isAction ? 'bg-brand-primary text-white shadow-lg' : 'text-slate-500 hover:text-slate-800'}`;
+            btnG.className = `px-4 py-1.5 rounded-full text-xs font-black transition-all duration-300 ${!isAction ? 'bg-brand-secondary text-white shadow-lg' : 'text-slate-500 hover:text-slate-800'}`;
+
+            // Hero section texts
+            document.getElementById('hero-badge').innerText = isAction ? t.BADGES.ACTION : t.BADGES.GROUP;
+            document.getElementById('hero-h1').innerText = isAction ? t.HERO.H1_A : t.HERO.H1_G;
+            document.getElementById('hero-p').innerText = isAction ? t.HERO.P_A : t.HERO.P_G;
+            document.getElementById('hero-cta-primary').innerText = isAction ? t.HERO.CTA_A : t.HERO.CTA_G;
+            document.getElementById('hero-cta-primary').href = isAction ? `tel:${DB.ORG.PHONE}` : `mailto:${DB.ORG.EMAIL}`;
+            document.getElementById('hero-cta-secondary').innerText = t.HERO.SEC;
+            document.getElementById('hero-cta-support').innerText = t.HERO.SUPPORT;
+            
+            // Global Mode color assignments
+            document.getElementById('hero-h1').style.color = color;
+            document.getElementById('hero-cta-primary').style.backgroundColor = color;
+            document.getElementById('logo-box').style.backgroundColor = color;
+            document.getElementById('accent-line').style.backgroundColor = color;
+            document.getElementById('bg-path').style.stroke = color;
+
+            // Donation Section translations & layout triggers
+            document.getElementById('donation-subtitle').innerText = t.DONATION.SUBTITLE;
+            document.getElementById('donation-title').innerText = t.DONATION.TITLE;
+            document.getElementById('donation-desc').innerText = t.DONATION.DESC;
+            document.getElementById('bank-title-label').innerText = t.DONATION.BANK_LABEL_TITLE;
+            document.getElementById('label-payment-method').innerText = t.DONATION.SELECT_METHOD;
+            document.getElementById('btn-donate-execute').style.backgroundColor = color;
+            document.getElementById('btn-freq-monthly').innerText = t.DONATION.FREQUENCY_MONTHLY;
+            document.getElementById('btn-freq-once').innerText = t.DONATION.FREQUENCY_ONCE;
+
+            // Appeals translation & Dynamic Card Generation
+            document.getElementById('appeals-section-badge').innerText = t.APPEALS.BADGE;
+            document.getElementById('appeals-section-title').innerText = t.APPEALS.TITLE;
+            document.getElementById('appeals-section-desc').innerText = t.APPEALS.DESC;
+
+            const appealsList = isAction ? t.APPEALS.DATA.ACTION : t.APPEALS.DATA.GROUP;
+            document.getElementById('appeals-grid-container').innerHTML = appealsList.map(item => {
+                const percent = Math.min(100, Math.round((item.R / item.G) * 100));
+                // Placeholder fallback for campaign illustrations
+                const imageFallback = `https://placehold.co/600x400/1e293b/ffffff?text=${encodeURIComponent(item.T)}`;
+                
+                return `
+                    <article class="bg-slate-50 border border-slate-200 rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all">
+                        <div>
+                            <div class="relative h-48 overflow-hidden bg-slate-200">
+                                <img src="${imageFallback}" alt="${item.T}" class="w-full h-full object-cover">
+                                <span class="absolute top-4 left-4 bg-emerald-500 text-white text-[10px] font-black tracking-widest uppercase px-3 py-1 rounded-full flex items-center gap-1 shadow">
+                                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> ${t.APPEALS.VERIFIED}
+                                </span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-lg font-black text-slate-900 mb-2 leading-snug">${item.T}</h3>
+                                <p class="text-slate-500 text-xs leading-relaxed mb-6">${item.D}</p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <!-- Goal progress metrics and meters -->
+                            <div class="space-y-2 mb-4">
+                                <div class="flex justify-between items-center text-xs font-bold">
+                                    <span class="text-slate-400">${t.APPEALS.RAISED}: <strong class="text-slate-900">${item.R} €</strong></span>
+                                    <span class="text-rose-600">${percent}%</span>
+                                </div>
+                                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                                    <div class="h-full rounded-full transition-all duration-1000" style="width: ${percent}%; background-color: ${color}"></div>
+                                </div>
+                                <div class="text-[10px] text-slate-400 font-semibold text-right uppercase tracking-wider">
+                                    ${t.APPEALS.GOAL}: ${item.G} €
+                                </div>
+                            </div>
+                            <a href="#donations" onclick="setPresetAmount(${Math.min(50, item.G - item.R)})" class="w-full py-3 border-2 text-center rounded-xl font-bold hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all text-xs block">
+                                ${t.APPEALS.DONATE_CTA}
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // Team rendering block
+            document.getElementById('team-section-badge').innerText = t.TEAM.BADGE;
+            document.getElementById('team-section-title').innerText = t.TEAM.TITLE;
+            document.getElementById('team-section-desc').innerText = t.TEAM.DESC;
+
+            document.getElementById('team-grid-container').innerHTML = t.TEAM.DATA.map(member => {
+                const avatar = `https://placehold.co/400x400/e2e8f0/475569?text=${encodeURIComponent(member.N.charAt(0))}`;
+                return `
+                    <div class="text-center group p-4">
+                        <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4 border-2 border-slate-100 group-hover:border-rose-500 transition-colors">
+                            <img src="${avatar}" alt="${member.N}" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-black text-slate-900 text-base leading-tight">${member.N}</h4>
+                        <p class="text-slate-400 text-xs font-semibold mt-1 uppercase tracking-wider">${member.R}</p>
+                    </div>
+                `;
+            }).join('');
+
+            // Navigation titles localization
+            document.getElementById('section-services-title').innerText = t.SECTIONS.SERVICES;
+            document.getElementById('section-faq-title').innerText = t.SECTIONS.FAQ;
+            document.getElementById('footer-contact-label').innerText = t.SECTIONS.CONTACT;
+            document.getElementById('footer-legal-label').innerText = t.SECTIONS.LEGAL;
+            document.getElementById('footer-about').innerText = t.ABOUT;
+
+            // Transparency documents panel
+            document.getElementById('transparency-title').innerText = t.TRANSPARENCY.TITLE;
+            document.getElementById('volunteer-title').innerText = t.TRANSPARENCY.VOLUNTEER_TITLE;
+            document.getElementById('volunteer-desc').innerText = t.TRANSPARENCY.VOLUNTEER_DESC;
+            document.getElementById('volunteer-cta').innerText = t.TRANSPARENCY.VOLUNTEER_CTA;
+            
+            document.getElementById('transparency-links-container').innerHTML = t.TRANSPARENCY.DOCS.map(doc => `
+                <a href="${doc.LINK}" onclick="toggleModal('terms')" class="flex items-center justify-between p-4 bg-slate-50 rounded-xl hover:bg-slate-100 border border-slate-100 transition-colors group">
+                    <span class="text-xs font-semibold text-slate-700 group-hover:text-slate-900">${doc.NAME}</span>
+                    <i data-lucide="download" class="w-4 h-4 text-slate-400 group-hover:text-slate-900 transition-colors"></i>
+                </a>
+            `).join('');
+
+            // Compliance mapping
+            document.getElementById('link-privacy').innerText = t.COMPLIANCE.PRIVACY;
+            document.getElementById('link-terms').innerText = t.COMPLIANCE.TERMS;
+
+            // Direct actions/projects card grids
+            const services = isAction ? t.SERVICES.ACTION : t.SERVICES.GROUP;
+            document.getElementById('services-container').innerHTML = services.map(s => `
+                <article class="p-8 border border-slate-100 rounded-3xl bg-white transition-all hover:shadow-xl">
+                    <div class="w-12 h-12 flex items-center justify-center rounded-xl mb-6" style="background-color: ${color}15; color: ${color}">
+                        <i data-lucide="${s.I}" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">${s.T}</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">${s.D}</p>
+                </article>
+            `).join('');
+
+            // Live localized FAQ mapping
+            const faqs = isAction ? t.FAQ.ACTION : t.FAQ.GROUP;
+            document.getElementById('faq-container').innerHTML = faqs.map(f => `
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <h4 class="font-extrabold flex gap-3 text-slate-900"><i data-lucide="help-circle" class="w-5 h-5 text-brand-accent shrink-0" aria-hidden="true"></i> ${f.Q}</h4>
+                    <p class="mt-3 text-slate-500 text-sm pl-8 leading-relaxed">${f.A}</p>
+                </div>
+            `).join('');
+
+            // Initialize/update interactive Donation amount and labels
+            setPresetAmount(30);
+
+            // Re-render vector icons dynamically after content generation
+            lucide.createIcons();
+
+            // Set state-dependent head and Og: titles for maximum SEO crawlers capability
+            const pageTitle = `HLAS REPUBLIKY | ${isAction ? t.MODES.ACTION : t.MODES.GROUP}`;
+            document.getElementById('meta-title').innerText = pageTitle;
+            document.getElementById('og-title').setAttribute('content', pageTitle);
+            
+            const metaDescription = isAction ? t.HERO.P_A : t.HERO.P_G;
+            document.getElementById('meta-desc').setAttribute('content', metaDescription);
+            document.getElementById('og-desc').setAttribute('content', metaDescription);
+        }
+
+        // Bootstrapping
+        document.addEventListener('DOMContentLoaded', updateUI);
+    </script>
+</body>
+</html>
